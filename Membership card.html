@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Banner</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <style>
+    .banner {
+      background-color: #9C1656; /* top banner color */
+      color: white;
+      border-radius: 10px;
+      overflow: hidden;
+      /* margin-bottom: 20px; */
+    }
+    .banner2 {
+      background-color: #F4E1A6; /* bottom banner color */
+      color: #9C1656;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .banner3 {
+        margin-top: 25px;
+    }
+    .banner4 {
+        margin-top: 25px;
+    }
+    .banner-text {
+      padding: 2rem;
+    }
+    .banner-img img {
+        width: 100%;
+        object-fit: cover;
+        border-radius: 10%;
+        padding:5%;
+    }
+    .banners-img img {
+        width: 100%;
+        object-fit: cover;
+        border-radius: 10%;
+    }
+    .custom-table {
+      background-color: #F0EAD6;
+      border-radius: 12px;
+      padding: 1rem;
+    }
+    .custom-table p {
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 0.8rem;
+    }
+    .row-card {
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      margin: 0.5rem 0; /* space like my-2 */
+      border: 1px solid #000000;
+    }
+    .row-card div {
+      flex: 1;
+    }
+    .row-card div:nth-child(1) { text-align: left; }
+    .row-card div:nth-child(2) { text-align: center; }
+    .row-card div:nth-child(3) { text-align: right; }
+    .header-row {
+      font-weight: 600;
+      background: #F0EAD6;
+    }
+     .member-btn {
+        background-color: #F7E29C; 
+        color: #9C1656;  
+        font-weight: bold;
+        font-size: 16px;
+        font-family: Arial, sans-serif;
+        padding: 10px 28px;
+        border: none;             
+        border-radius: 999px; 
+        position: relative;
+        cursor: pointer;
+        transition: all 0.3s ease-in-out;
+      }
+
+      /* Outline border */
+      .member-btn::before {
+        content: "";
+        position: absolute;
+        top: -3px; 
+        left: -3px; 
+        right: -3px; 
+        bottom: -3px;
+        border: 1px solid #D4B96E;
+        border-radius: 999px;
+        pointer-events: none;
+      }
+
+      .member-btn:hover {
+        background-color: #f4d86a;
+        transform: scale(1.05);
+      }
+      .pointer {
+        cursor: pointer;
+      }
+      
+    /* >>>> --------- Top banner shape and image  --------- */
+    .triangle {
+      --r:12px; /* border radius */
+
+      /* width: 20%; */
+      z-index: 1;
+      aspect-ratio: 1;
+      border-bottom-right-radius: var(--r);
+      clip-path: polygon(100% 0,0 100%,100% 100%);
+      --_g:calc(50%*(1 + 1/tan(22.5deg)) - var(--r)/(3*sqrt(2) - 4));
+      --_r:calc(var(--r)/tan(22.5deg)),#000 98%,#0000 101%;
+      -webkit-mask:
+          radial-gradient(var(--r) at bottom var(--r) left var(--_r)),
+          radial-gradient(var(--r) at right  var(--r) top  var(--_r)),
+          conic-gradient(from 112.5deg at calc(100% - var(--_g)) calc(100% - var(--_g)),#000 45deg,#0000 0);
+      background: #9C1656;
+      }
+      .triangle {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100%;
+        height: 100%;
+        background: #9C1656; /* Triangle color */
+        clip-path: polygon(100% 0, 0 100%, 100% 100%);
+        border-bottom-right-radius: 12px;
+        z-index: 1;
+      }
+
+      /* Image: now shows full */
+      .banners-img img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        position: relative;
+        z-index: 2;
+        border-radius: 0;
+      }
+
+    /* >>>> --------- Carasole section  --------- */
+    /* Hide scrollbar */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Clamp text to 2 lines */
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .testimonial-image-property{
+      width: 6rem; 
+      height: 6rem; 
+      object-fit: cover;
+    }
+
+    /* Slider container */
+    .testimonial-container {
+        display: flex;
+        gap: 1rem;
+        overflow: hidden; /* hide scrollbar */
+        padding: 0.5rem 1rem;
+        position: relative;
+      }
+
+      .testimonial-track {
+        display: flex;
+        gap: 1rem;
+        animation: scroll-left 30s linear infinite;
+      }
+
+      @keyframes scroll-left {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%); /* shift by half since we’ll duplicate items */
+        }
+      }
+    .testimonial-container:active { cursor: grabbing; }
+
+    /* Card styling */
+    .testimonial-card {
+      background: #e7e7e7;
+      border: 1px solid #adadad;
+      border-radius: 15px;
+      padding: 1rem;
+      flex: 0 0 auto;
+    }
+    
+    /* Adjust card widths */
+    @media (max-width: 576px) {
+      .testimonial-card { width: 85%; } /* 1 full + half next */
+      .testimonial-container{
+        padding: 0rem!important;
+      }
+    }
+    @media (min-width: 577px) and (max-width: 992px) {
+      .testimonial-card { width: 50%; } /* About 2 cards */
+      .testimonial-container{
+        padding: 0rem!important;
+      }
+    }
+    @media (min-width: 993px) {
+      .testimonial-card { width: 32%; } /* About 3 cards */
+    }
+
+    .testimonial-name-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* >>>> --------- Top banner shape and image  --------- */
+
+    @media (min-width: 0px) and (max-width: 767px) {
+     .banner-text h4 {
+        font-size: 13px;
+     }
+     .banner-text h6 {
+        font-size: 10px;
+     }
+     .banner {
+        margin-bottom: 12px;
+    }
+     .banner3 {
+        margin-top: 12px;
+    }
+     .mobile-button button{
+        font-size: 10px;
+        margin-top: 6px !important;
+        padding: 5px 16px;
+     }
+     .mobile-margin{
+        margin-bottom: .4rem!important;
+     }
+     .banner4 {
+        margin-top: 0px;
+     }
+     .mobile-Comment{
+      font-size: 12px;
+     }
+     .testimonial-name-btn p{
+      font-size: 10px;
+     }
+
+     .testimonial-name-btn button{
+      font-size: 10px;
+     }
+     .testimonial-image-property{
+      width: 4rem; 
+      height: 4rem; 
+      object-fit: cover;
+    }
+    .custom-table p{
+      font-size: 12px;
+    }
+    .row-card {
+      font-size: 12px;
+    }
+    .testimonial-card{
+      padding: .5rem;
+    }
+  }
+    @media (min-width: 768px) and (max-width: 1024px) {
+      .banner3 {
+        margin-top: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container my-4">
+    <div class="row justify-content-between mb-3">
+        <!-- Top Banner with Membersip button -->
+         <div class="col-12 mb-3 mobile-margin">
+            <div class="row align-items-center mx-0 mb-2">
+                <div class="col-8 banner-text p-0 px-3" style="color: #9C1656;">
+                    <h4 class="fw-bold">Save 220,040+ TK yearly <br/>
+                        on Baby Care, Beauty, Pet Care, Grocery & more!
+                    </h4>
+                    <div class="mobile-button" style="border: 1px solid dark; border-radius: 10px;">
+                        <button class="member-btn mt-4">Become a Member Now</button>
+                    </div>
+                </div>
+                <div class="col-4 px-0 position-relative">
+                    <div class="triangle"></div> <!-- background only -->
+                    <div class="banners-img">
+                      <img src="2.png" alt="Baby Care">
+                    </div>
+                  </div>
+                </div>
+          </div>
+
+        <!-- First Banner -->
+        <div class="col-lg-6 col-xl-6 col-md-12 col-sm-12 col-12 pointer">
+            <div class="row banner align-items-center mx-0">
+                <div class="col-8 banner-text p-0 px-3">
+                    <h4 class="fw-bold">SAVE UP TO 60,112 TK ON BABY CARE</h4>
+                    <h6>Become a member &amp; buy every item at a wholesale rate</h6>
+                </div>
+                <div class="col-4 banner-img px-0">
+                    <img src="1.jpg" alt="Baby Care">
+                </div>
+            </div>
+        </div>
+
+        <!-- Second Banner -->
+        <div class="col-lg-6 col-xl-6 col-md-12 col-sm-12 col-12 pointer">
+            <div class="row banner2 align-items-center mx-0">
+                <div class="col-4 banner-img px-0">
+                    <img src="2.jpg" alt="Baby Care">
+                </div>
+                <div class="col-8 banner-text p-0 px-3">
+                    <h4 class="fw-bold">SAVE UP TO 40,112 TK ON Hair Care</h4>
+                    <h6>Become a member &amp; buy every item at a wholesale rate</h6>
+                </div>
+            </div>
+        </div>
+        <!-- Third Banner -->
+        <div class="col-lg-6 col-xl-6 col-md-12 col-sm-12 col-12 banner3 pointer">
+            <div class="row banner align-items-center mx-0">
+                <div class="col-8 banner-text p-0 px-3">
+                    <h4 class="fw-bold">SAVE UP TO 12,588 TK ON Health and Beauty</h4>
+                    <h6>Become a member &amp; buy every item at a wholesale rate</h6>
+                </div>
+                <div class="col-4 banner-img px-0">
+                    <img src="3.jpg" alt="Baby Care">
+                </div>
+            </div>
+        </div>
+
+        <!-- Fourth Banner -->
+        <div class="col-lg-6 col-xl-6 col-md-12 col-sm-12 col-12 banner4 pointer">
+            <div class="row banner2 align-items-center mx-0">
+                <div class="col-4 banner-img px-0">
+                    <img src="4.jpg" alt="Baby Care">
+                </div>
+                <div class="col-8 banner-text p-0 px-3">
+                    <h4 class="fw-bold">SAVE UP TO 95,112 TK ON Electronics Accesories</h4>
+                    <h6>Become a member &amp; buy every item at a wholesale rate</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Carasoule section-->
+
+     <div id="testimonialTrack" class="testimonial-container no-scrollbar mb-3">
+
+      <!-- Card 1 -->
+      <div class="testimonial-card d-flex">
+        <img src="5.jpg" alt="Customer" class="rounded-circle me-2 testimonial-image-property">
+        <div class="d-flex flex-column">
+          <p class="fw-semibold text-dark mb-2 line-clamp-2 mobile-Comment">
+             Amazing service! Highly recommend this team for their professionalism and quality work.
+          </p>
+          <div class="testimonial-name-btn">
+            <p class="mb-0">John Doe</p>
+            <button class="btn btn-sm bg-white" style="border:1px solid #a1a1a1;">Read More... </button>
+          </div>
+        </div>
+      </div>
+      <!-- Card 1 -->
+      <div class="testimonial-card d-flex">
+        <img src="6.jpg" alt="Customer" class="rounded-circle me-2 testimonial-image-property">
+        <div class="d-flex flex-column">
+          <p class="fw-semibold text-dark mb-2 line-clamp-2 mobile-Comment">
+            Amazing service! Highly recommend this team for their professionalism and quality work.
+          </p>
+          <div class="testimonial-name-btn">
+            <p class="mb-0">John Doe</p>
+             <button class="btn btn-sm bg-white" style="border:1px solid #a1a1a1;">Read More... </button>
+          </div>
+        </div>
+      </div>
+      <!-- Card 1 -->
+      <div class="testimonial-card d-flex">
+        <img src="5.jpg" alt="Customer" class="rounded-circle me-2 testimonial-image-property">
+        <div class="d-flex flex-column">
+          <p class="fw-semibold text-dark mb-2 line-clamp-2 mobile-Comment">
+            Amazing service! Highly recommend this team for their professionalism and quality work.
+          </p>
+          <div class="testimonial-name-btn">
+            <p class="mb-0">John Doe</p>
+             <button class="btn btn-sm bg-white" style="border:1px solid #a1a1a1;">Read More...</button>
+          </div>
+        </div>
+      </div>
+      <!-- Card 1 -->
+      <div class="testimonial-card d-flex">
+        <img src="6.jpg" alt="Customer" class="rounded-circle me-2 testimonial-image-property">
+        <div class="d-flex flex-column">
+          <p class="fw-semibold text-dark mb-2 line-clamp-2 mobile-Comment">
+            Amazing service! Highly recommend this team for their professionalism and quality work.
+          </p>
+          <div class="testimonial-name-btn">
+            <p class="mb-0">John Doe</p>
+             <button class="btn btn-sm bg-white" style="border:1px solid #a1a1a1;">Read More...</button>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+</div>
+</div>
+</div>
+<script>
+  (function() {
+  const c = document.querySelector('.testimonial-container');
+  if (!c) return;
+
+  let speed = 1;
+  let scrollIndex = 0;
+  let isPaused = false;
+
+  // Duplicate for infinite scroll
+  const cards = Array.from(c.children);
+  c.append(...cards.map(card => card.cloneNode(true)));
+
+  const threshold = c.scrollWidth / 2;
+
+  function scroll() {
+    if (!isPaused) {
+      scrollIndex += speed;
+      if (scrollIndex >= threshold) scrollIndex = 0;
+      c.scrollLeft = scrollIndex;
+    }
+  }
+  setInterval(scroll, 20);
+
+  // Hover pause
+  c.addEventListener('mouseenter', () => isPaused = true);
+  c.addEventListener('mouseleave', () => isPaused = false);
+})();
+
+</script>
+
+
+</body>
+</html>
